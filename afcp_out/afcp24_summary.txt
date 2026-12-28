@@ -1,0 +1,63 @@
+GATE PASS (2483372, 350504, 176173)
+
+A. LEDGER, utility applications: rounds 2448378
+what               considered  declined  improper  no request  request, no decision      All
+path                                                                                        
+abandon                 24611     18667      1752      157421                  8072   210523
+allowance              137679      4277      1438      574137                 59984   777515
+allowance_anomaly        8289      2540       628      112257                  4391   128105
+pending                  2549       981       302      102843                  2821   109496
+rce                    175945    194052      9063      775599                 68080  1222739
+All                    349073    220517     13183     1722257                143348  2448378
+what               considered  declined  improper  no request  request, no decision     All
+path                                                                                       
+abandon                0.0705    0.0847    0.1329      0.0914                0.0563  0.0860
+allowance              0.3944    0.0194    0.1091      0.3334                0.4185  0.3176
+allowance_anomaly      0.0237    0.0115    0.0476      0.0652                0.0306  0.0523
+pending                0.0073    0.0044    0.0229      0.0597                0.0197  0.0447
+rce                    0.5040    0.8800    0.6875      0.4503                0.4749  0.4994
+All                    1.0000    1.0000    1.0000      1.0000                1.0000  1.0000
+
+Granted requests by year of the response
+path  abandon  allowance  allowance_anomaly  pending    rce  granted  rce_share  allowed_share
+year                                                                                          
+2014      148        497                 69       17    718     1449     0.4955         0.3430
+2015     2598      11399                759      332  14671    29759     0.4930         0.3830
+2016     2806      12714                917      343  17827    34607     0.5151         0.3674
+2017     2707      13600                979      366  19090    36742     0.5196         0.3701
+2018     2742      13769               1223      282  18460    36476     0.5061         0.3775
+2019     2609      15331               1021      258  19736    38955     0.5066         0.3936
+2020     2505      16016                784      219  17536    37060     0.4732         0.4322
+2021     2194      15010                682      202  17688    35776     0.4944         0.4196
+2022     2114      13643                683      166  16713    33319     0.5016         0.4095
+2023     2021      13176                592      177  17070    33036     0.5167         0.3988
+2024     2167      12516                579      187  16430    31879     0.5154         0.3926
+
+B. EXAMINER OF RECORD AND ART UNIT, shares of the variance of the outcome
+  sample all  grants 294814  examiners 8979  art_units 593  movers 3861  mean 0.4354  raw_examiner 0.3651  raw_art_unit 0.0706  raw_cov -0.0619  examiner 0.3110  art_unit 0.0363  cov -0.0291  sd_examiner 0.2762
+  sample before October 2020  grants 169604  examiners 7318  art_units 551  movers 3011  mean 0.4276  raw_examiner 0.4060  raw_art_unit 0.0997  raw_cov -0.0939  examiner 0.3126  art_unit 0.0343  cov -0.0310  sd_examiner 0.2761
+  sample from October 2020  grants 80373  examiners 4991  art_units 379  movers 1575  mean 0.4234  raw_examiner 0.6396  raw_art_unit 0.2350  raw_cov -0.2432  examiner 0.4752  art_unit 0.1081  cov -0.1192  sd_examiner 0.3405
+  sample series before 17  grants 238579  examiners 8366  art_units 578  movers 3541  mean 0.4343  raw_examiner 0.3853  raw_art_unit 0.0846  raw_cov -0.0799  examiner 0.3216  art_unit 0.0438  cov -0.0408  sd_examiner 0.2807
+  sample series 17 and later  grants 20621  examiners 2175  art_units 200  movers 777  mean 0.3826  raw_examiner 0.7272  raw_art_unit 0.3184  raw_cov -0.3001  examiner 0.4184  art_unit 0.0690  cov -0.0563  sd_examiner 0.3143
+  examiners with 10+ grants in each of two art units: 1513; correlation of the two rates, net of art unit by quarter: 0.587 (0.553 to 0.619)
+  examiners with 20+ grants in each of two art units:  523; correlation of the two rates, net of art unit by quarter: 0.650 (0.598 to 0.697)
+  examiners with 50+ grants in each of two art units:   19; correlation of the two rates, net of art unit by quarter: 0.494 (0.052 to 0.775)
+
+C. TENURE AT THE FINAL REJECTION
+  grants with no start found 103; start after the action 179; start before 2004 45359 of 313624
+                   size    mean
+new   bin                      
+False 10 to 15    11667  0.5287
+      15 or more  33692  0.5812
+True  under 2     18850  0.2829
+      2 to 5      45720  0.3363
+      5 to 10     96027  0.4301
+      10 to 15    79848  0.4639
+      15 or more  27538  0.4651
+  all                                        n  313342  per year of tenure +0.01191 (0.00058)  t 20.4
+  start 2004 or later                        n  267983  per year of tenure +0.01286 (0.00072)  t 18.0
+  start 2004 or later, before October 2020   n  160159  per year of tenure +0.01680 (0.00093)  t 18.1
+  start 2004 or later, from October 2020     n  107824  per year of tenure +0.00997 (0.00076)  t 13.0
+  start before 2004                          n   45359  per year of tenure +0.01303 (0.01436)  t 0.9
+  starters since 2004, against 5 to 15 years: under 2 years -0.1572 (0.0068), 2 to 5 years -0.0999 (0.0051)
+  RULE: keep the gradient

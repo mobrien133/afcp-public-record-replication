@@ -1,0 +1,67 @@
+GATE PASS: rounds, considered, considered then RCE = (2483372, 350504, 176173)
+
+A. Ending by recorded decision
+disposition        considered  declined  improper     none      All
+path                                                               
+abandon                 24675     18680      1754   166586   211695
+allowance              138635      4314      1451   659676   804076
+allowance_anomaly        8452      2574       640   121114   132780
+pending                  2569       989       306   106657   110521
+rce                    176173    194127      9076   844924  1224300
+All                    350504    220684     13227  1898957  2483372
+
+Request on file against recorded decision
+episode_type    afcp    plain      All
+disposition                           
+considered    329163    21341   350504
+declined      207567    13117   220684
+improper       11607     1620    13227
+none          144628  1754329  1898957
+All           692965  1790407  2483372
+requests with no recorded decision, by response year: {2010: 2, 2011: 1, 2012: 3, 2013: 21442, 2014: 42351, 2015: 11400, 2016: 9963, 2017: 8825, 2018: 8463, 2019: 8275, 2020: 10678, 2021: 6231, 2022: 5696, 2023: 5692, 2024: 5594, 2025: 12}
+
+B. Days from the final rejection to a recorded RCE
+  all        n   1224300  median 108  over 182 days 0.0942  over 186 days 0.0643  over 182 with the lag added twice 0.4847
+  considered n    176173  median 100  over 182 days 0.0594  over 186 days 0.0389  over 182 with the lag added twice 0.4340
+  declined   n    194127  median  97  over 182 days 0.0370  over 186 days 0.0240  over 182 with the lag added twice 0.3815
+
+C. Examiner of record in more than one art unit
+  units with 10+ grants:  8872 units,  7009 examiners, 1646 in more than one art unit, holding 111025 grants in 546 of 616 art units
+  units with  1+ grants: 16024 units, 10490 examiners, 4098 in more than one art unit, holding 178156 grants in 684 of 707 art units
+  applications with two or more rounds: 339392; with more than one examiner: 0; with more than one art unit: 0
+  first look: 523 examiners with 20+ resolved grants in two art units; correlation of their two rates, net of art unit by quarter: 0.652
+
+D. Share of final rejections drawing an after-final response within 182 days (art units 29xx left out)
+  2022-08 to 2024-06  finals  372069  responses  201239  share 0.5409  fewer than at the first share      0   RCE within 365 days 0.6070
+  2024-07 to 2024-09  finals   46359  responses   24486  share 0.5282  fewer than at the first share    587   RCE within 365 days 0.6050
+  2024-10 to 2024-12  finals   50992  responses   23853  share 0.4678  fewer than at the first share   3726   RCE within 365 days 0.6138
+  2025-01 to 2025-11  finals  189948  responses   88851  share 0.4678  fewer than at the first share  13885   RCE within 365 days 0.6240
+  around the launch:
+         finals      rce  responses  response_share  rce_share
+2011Q1  61556.0  35610.0      26063          0.4234     0.5785
+2011Q2  55409.0  32083.0      23382          0.4220     0.5790
+2011Q3  53372.0  31274.0      22346          0.4187     0.5860
+2011Q4  64739.0  38422.0      26943          0.4162     0.5935
+2012Q1  61495.0  35624.0      26747          0.4349     0.5793
+2012Q2  59174.0  34274.0      26115          0.4413     0.5792
+2012Q3  59623.0  34746.0      25724          0.4314     0.5828
+2012Q4  58720.0  34293.0      25400          0.4326     0.5840
+2013Q1  63309.0  36390.0      28757          0.4542     0.5748
+2013Q2  68204.0  38562.0      33033          0.4843     0.5654
+2013Q3  70512.0  40031.0      34323          0.4868     0.5677
+2013Q4  70610.0  39896.0      34453          0.4879     0.5650
+2014Q1  64554.0  35734.0      31806          0.4927     0.5536
+2014Q2  68404.0  38474.0      33276          0.4865     0.5625
+2014Q3  59370.0  32990.0      29327          0.4940     0.5557
+2014Q4  63480.0  35275.0      31454          0.4955     0.5557
+  art units by pilot use, low    third: 0.4585 to 0.4063, change -0.0522
+  art units by pilot use, middle third: 0.5504 to 0.4889, change -0.0615
+  art units by pilot use, high   third: 0.6131 to 0.5267, change -0.0864
+
+E. After-final responses by week of filing, recorded over expected
+  2024-10-01 to 2024-11-09  after the notice     recorded  11074  expected  10845  ratio 1.021   one and two years earlier 1.014 0.984
+  2024-11-10 to 2024-12-14  last five weeks      recorded  11060  expected  10723  ratio 1.031   one and two years earlier 0.998 1.020
+  2024-12-15 to 2025-01-18  pilot over, old fee  recorded   7878  expected  10727  ratio 0.734   one and two years earlier 0.917 0.951
+  2025-01-19 to 2025-02-28  new fee              recorded  10824  expected  11876  ratio 0.911   one and two years earlier 1.040 1.056
+  2025-03-01 to 2025-03-31  new fee              recorded   7634  expected   8464  ratio 0.902   one and two years earlier 0.994 1.068
+  five weeks after against five before: Dec 15, 2024 -0.340; Jan 19, 2025 +0.162; same week a year earlier -0.091; 93 other weeks run -0.164 to +0.179

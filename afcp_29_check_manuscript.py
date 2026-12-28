@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""
+afcp_29_check_manuscript.py -- compares the numbers in submission/AFCP_ARPA_R4.md with the saved outputs, and checks house style and citations in it and in the online appendix.
+Each check rebuilds a phrase from the output files and requires it in the text. Any miss prints FAIL and the script exits 1. The appendix tables are written by afcp_34_appendix.py from the same files.
+SELF-TEST  a phrase with a wrong number must fail.     RUN  python afcp_29_check_manuscript.py
+"""
+import json, os, re, sys
+import numpy as np, pandas as pd
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, "afcp_out") + os.sep; rd = lambda k: open(os.path.join(H, "submission", k), encoding="utf-8").read()
+T, P = rd("AFCP_ARPA_R4.md"), rd("AFCP_ARPA_R4_OnlineAppendix.md"); S = re.sub(r"\s+", " ", T); bad = []; n = 0
+def has(x, k=1):
+    global n; n += 1
+    if S.count(x) < k: bad.append(x)
+f = lambda v, d=1: f"{v:.{d}f}".replace("-", "\u2212")
+if "54.8 percent in 2024" in S: sys.exit("SELF-TEST FAIL")
+O = json.load(open(R + "afcp33_revision.json")); y = pd.read_csv(R + "afcp27_year.csv", index_col=0); a, b = y.loc[2024], y.loc[2025]; U = O["outcomes"]
+# use and responses
+has(f"from {f(a.resp182)} percent in 2024 to {f(b.resp182)} percent in 2025"); has(f"changed little, from {f(a.anyall365)} to {f(b.anyall365)} percent"); has(f"In 2012, {f(y.resp182[2012])} percent"); has(f"By 2024 the share was {f(a.resp182)} percent, and {f(a.req182)} percent")
+has(f"{f(b.resp182)} percent drew a response, {f(-U['all']['resp182'][2])} points fewer than a year earlier (standard error {f(U['all']['resp182'][3])})"); has(f"They rose from {f(a.resp182 - a.req182)} to {f(b.resp182 - b.req182)} percent of rejections"); assert .70 < ((b.resp182 - b.req182) - (a.resp182 - a.req182)) / (a.req182 - b.req182) < .80
+w = pd.read_csv(R + "afcp27_week.csv", parse_dates=["week"]).set_index("week"); g = lambda p, q: w[(w.index >= p) & (w.index < q)][["rec", "exp"]].sum()
+u = g("2024-09-29", "2024-12-08"); has(f"the ratio averages {f(u.rec / u.exp, 2)}"); u = g("2024-12-08", "2024-12-15"); has(f"jumps to {f(u.rec / u.exp, 2)}"); has(f"{round(u.rec - u.exp)} more responses than expected"); u = g("2024-12-15", "2025-01-19"); has(f"Over the next five weeks together, responses are {round(100 * u.rec / u.exp)} percent of the number expected"); short = u.exp - u.rec; has(f"next five weeks is {round(short):,}"); u = g("2024-12-15", "2025-06-01"); has(f"reaches {round(u.exp - u.rec):,} of the {round(u.exp):,} expected")
+z = O["same_week"]["resp5"]; has(f"the change runs from {f(z[1], 3)} to {f(z[0], 3)}"); has(f"The log change is {f(O['refs']['July 2022 to March 2024'][4], 3)}")
+s = pd.read_csv(R + "afcp27_season.csv"); e = s[s.model == "counts over expected"].set_index("december"); r = s[s.model == "counts"].set_index("december")
+has(f"{f(-e.gap[2024], 3)} log points below their seasonal level (standard error {f(e.gap_se[2024], 3)}), or {round(100 * (1 - np.exp(e.gap[2024])))} percent"); has(f"remain {f(-e.fee[2024], 3)} below ({f(e.fee_se[2024], 3)}), or {round(100 * (1 - np.exp(e.fee[2024])))} percent"); has(f"({f(e.notice[2024], 3)}, standard error {f(e.notice_se[2024], 3)})"); has(f"about {round(100 * (1 - np.exp(e.gap[2024])))} percent below the level expected for the season")
+has(f"largest fall is {f(-e.gap[e.index < 2024].min(), 3)} in the first period and {f(-e.fee[e.index < 2024].min(), 3)} in the second"); has(f"{f(r.gap[2024], 3)} ({f(r.gap_se[2024], 3)}) and {f(r.fee[2024], 3)} ({f(r.fee_se[2024], 3)})"); has(f"up to {f(-r.gap[r.index < 2024].min(), 3)} and {f(-r.fee[r.index < 2024].min(), 3)}")
+v = [q[0] for q in O["refs"].values()] + [O["norush"][0]]; has(f"stays between {f(max(v), 3)} and {f(min(v), 3)}"); has(f"Of {O['no_code'][1]:,} rejections that drew a pilot request, {O['no_code'][0]:,}, or {f(100 * O['no_code'][0] / O['no_code'][1])} percent")
+k = O["rce_last"]; W5 = [O["rce_weeks"][str(q)][4] for q in range(2014, 2024)]; has(f"they filed {k[0]:,} RCEs, {f(k[0] / k[1], 2)} times the number expected, against {f(min(W5), 2)} to {f(max(W5), 2)} times"); h, z = O["rush"]["rce"], O["rush"]["resp"]; has(f"RCEs over the five weeks were {f(h['gap'], 3)} log points above their usual level (standard error {f(h['gap_se'], 3)}), or about {round(h['filings'], -1):.0f} filings, against {round(-z['filings'], -1):,.0f} fewer responses by the same model"); has(f"they would account for {round(-100 * h['filings'] / z['filings'])} percent of that shortfall"); has(f"with no allowance for trend, gives {round(-100 * h['against_median'] / z['against_median'])} percent")
+h, z = O["nofee"]["rce"], O["nofee"]["resp"]; has(f"RCEs are at their usual level ({f(h[0], 3)}, standard error {f(h[1], 3)}) and responses are {f(-z[0], 3)} log points below theirs ({f(z[1], 3)})"); q = [100 * O["febmay"][k][0] / O["febmay"][k][1] for k in ("2024", "2025")]; has(f"Among rejections of February through May, the share that drew a response fell from {f(q[0])} to {f(q[1])} percent")
+z = O["contrast"]; q = z["aba365"]; has(f"is {f(q[0])} points for abandonment (95 percent interval {f(q[0] - 1.96 * q[1])} to {f(q[0] + 1.96 * q[1])})"); has(f"The next largest difference in abandonment, {f(q[3])} points, came in 2013"); assert .45 < -q[4] / q[0] < .55; q = z["rce365"]; has(f"and {f(q[0])} for RCEs ({f(q[0] - 1.96 * q[1])} to {f(q[0] + 1.96 * q[1])})"); q = U["all"]["anyall365"]; has(f"interval runs from {f(q[2] - 1.96 * q[3])} to {f(q[2] + 1.96 * q[3])} points"); has(f"when the share resolved changed by {f(U['all']['resolved182'][2])} points"); has(f"by {f(U['no earlier RCE']['anyall365'][2])} points up and {f(-U['earlier RCE']['anyall365'][2])} down")
+has(f"{f(b.resolved365)} percent of cases closed within a year without the pilot, against {f(a.resolved365)} percent with it")
+c0, c2 = O["use"]["no controls"], O["use"]["technology center and response rate, 2020 to June 2022"]; has(f"further {f(-10 * c0['resp182'][0])} points (standard error {f(10 * c0['resp182'][1])})"); has(f"larger, at {f(-10 * c2['resp182'][0])} points ({f(10 * c2['resp182'][1])})")
+has(f"{f(c0['all365'][0], 3)} per unit of use ({f(c0['all365'][1], 3)})"); has(f"shrinks to {f(c2['all365'][0], 3)} ({f(c2['all365'][1], 3)})"); has(f"{f(c0['resolved182'][0], 3)} per unit of use ({f(c0['resolved182'][1], 3)})"); has(f"{f(c0['resolved365'][0], 3)} ({f(c0['resolved365'][1], 3)})")
+x = open(R + "afcp26_tests.txt").read(); prior = [re.findall(r"([-+][\d.]+) \(", l) for l in x.split("\n") if re.match(r"20(1[5-9]|2[0-4])  [-+]", l) and l.count("(") == 9][:10]; N = {1: "one", 2: "two", 3: "three", 4: "four"}
+has(f"largest fall in ten earlier years is {f(-10 * min(float(p[0]) for p in prior))} points"); has(f"largest fall in ten earlier years is {f(min(float(p[2]) for p in prior), 3)}"); has(f"and {N[sum(float(p[7]) < c0['resolved365'][0] for p in prior)]} earlier years show larger falls"); assert c0["resolved182"][0] < min(float(p[6]) for p in prior)
+# Table 2 and outcomes
+L = [("Response within 182 days", "resp182"), ("Direct allowance", "all365"), ("RCE", "rce365"), ("Abandonment", "aba365"), ("Allowed", "anyall365"), ("Resolved without an allowance", "noallow365"), ("Resolved", "resolved365"), ("Resolved within 182 days", "resolved182")]; G = ("all", "no earlier RCE", "earlier RCE")
+for lab, c in L: has(f"| {lab} | {f(U['all'][c][0])} | {f(U['all'][c][1])} | " + " | ".join(f"{f(U[q][c][2])} ({U[q][c][3]:.1f})" for q in G) + " |")
+has("| Final rejections | " + " | ".join(f"{q:,}" for q in U["all"]["n"]) + " |"); has("{:,} and {:,} were in applications with an earlier RCE".format(*U["earlier RCE"]["n"])); A, B, C = (U[q] for q in G)
+has(f"from {f(a.anyall365)} to {f(b.anyall365)} percent, a difference of {f(A['anyall365'][2])} points (standard error {f(A['anyall365'][3])})"); has(f"Direct allowances fell by {f(-A['all365'][2])} points, RCEs rose by {f(A['rce365'][2])}, and abandonment rose by {f(A['aba365'][2])}"); has(f"rose by {f(A['resolved365'][2])} points ({f(A['resolved365'][3])})"); has(f"Most of it, {f(A['noallow365'][2])} points")
+has(f"abandonment rose by {f(B['aba365'][2])} points and RCEs rose by {f(B['rce365'][2])}"); has(f"abandonment rose by {f(C['aba365'][2])} points and RCEs fell by {f(-C['rce365'][2])}"); has(f"{f(O['noallow_year']['2020'])} points in 2020")
+has(f"by {f(-y.all365.diff()[2023])} points in 2023 and {f(-y.all365.diff()[2024])} in 2024")
+# requests
+Z = {"Considered": (349073, 137679 + 8289, 175945, 24611, 2549), "Declined": (220517, 4277 + 2540, 194052, 18667, 981), "Improper": (13183, 1438 + 628, 9063, 1752, 302), "Decision not recorded": (143348, 59984 + 4391, 68080, 8072, 2821), "No request": (1722257, 574137 + 112257, 775599, 157421, 102843), "All": (2448378, 777515 + 128105, 1222739, 210523, 109496)}; q = open(R + "afcp24_summary.txt").read()
+for nm, z in Z.items(): has(f"| {nm} | {z[0]:,} | " + " | ".join(f(100 * c / z[0]) for c in z[1:]) + " |"); assert str(z[2]) in q
+has(f"{f(100 * Z['Considered'][0] / sum(Z[k][0] for k in ('Considered', 'Declined', 'Improper')))} percent of requests were considered"); has(f"about {round(349073 * 2.4, -4):,.0f} hours"); has(f"RCE about {round(175945 * 2.4, -4):,.0f}"); E = O["examiners"]; has(f"accounts for {round(100 * E['allowance or RCE']['examiner'])} percent of the variation in the result and the art unit for {round(100 * E['allowance or RCE']['art_unit'])} percent"); has(f"ranges from {round(100 * min(z['examiner'] for z in E.values()))} to {round(100 * max(z['examiner'] for z in E.values()))} percent"); assert all(.03 < z["art_unit"] < .04 for z in E.values())
+F = pd.read_csv(R + "afcp31_first.csv"); has(f"{f(100 * F[(F.ended_by <= '2013-11-30') & (F.path == 'rce')].n.sum() / F.n.sum())} percent had led to an RCE by November 30, and {f(100 * F[F.path == 'rce'].n.sum() / F.n.sum())} percent did in the end")
+# style, abstract, cross references and citations
+for nm, t in (("text", T.replace("what's measured is what matters", "").replace("What's measured is what matters", "")), ("appendix", P)):
+    for ch in "\u2013\u2014\u2018\u2019\u201c\u201d": n += 1; bad += ["character U+%04X in %s" % (ord(ch), nm)] if ch in t else []
+    for wd in (r"\bwe\b", r"\bour\b", r"\bmatters?\b", "consideration theory", "O'Brien", "Greensboro", r"\[VERIFY\]", "nan", r"\(-\d"): n += 1; bad += ["word %s in %s" % (wd, nm)] if re.search(wd, t) and not (wd == "nan" and not re.search(r"\bnan\b", t)) else []
+k = len(T.split("## Abstract")[1].split("**Keywords")[0].split()); n += 1; bad += [] if 150 <= k <= 250 else [f"abstract has {k} words"]
+for z in set(re.findall(r"Online Appendix (?:Table )?([A-E]\d?)", T)): n += 1; bad += [] if (f"**Table {z}**" if len(z) == 2 else f"## Appendix {z}.") in P else ["no appendix " + z]
+body, ref = T.split("## References")[0], T.split("## References")[1]; K = [z for z in ref.strip().split("\n") if z.strip()]; assert K == sorted(K, key=lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("u.s. ", "us ")))
+for l in K:
+    yr = re.search(r"\((?:[A-Z][a-z]+ \d+, )?(\d{4})\)\.$", l) if "Fed. Reg." in l else re.search(r"\((\d{4}|n\.d\.)", l); yr = yr[1].replace(".", r"\."); first = "USPTO" if l.startswith("U.S. Patent") else "Inspector General|OIG" if "Inspector" in l else "Government Accountability" if "Government Acc" in l else re.escape(l.split(", ")[0]); n += 1
+    if not re.search(rf"(?:{first})(?: et al\.)?[^;]{{0,90}}{yr}", body): bad.append("uncited " + first + " " + yr)
+for au, yr in set(re.findall(r"([A-Z][a-z]\w+)(?: (?:and|&) [A-Z]\w+| et al\.)?,? \(?(\d{4})\)?", re.sub(r"\([^()]*Fed\.[^()]*\)", "", body))):
+    if au[:3] in ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec") or au in ("In", "Before", "From", "Of", "The", "Fiscal", "Since", "Rejections", "By", "Selected", "Year", "Years", "Communications"): continue
+    n += 1; bad += [] if any(au in l.split("(")[0] and yr in l for l in K) or au in ("Program", "Fees", "Office") else [f"not in the list: {au} {yr}"]
+Q = P.split("## References")[1]
+for au, yr in set(re.findall(r"\(([A-Z][A-Za-z]+)(?: & [\w ]+| et al\.)?, (\d{4})\)", P.split("## References")[0])): n += 1; bad += [] if any(au in l and yr in l for l in Q.split("\n")) or (au in ("USPTO", "OIG") and yr in Q) else [f"not in the appendix list: {au} {yr}"]
+print(f"{n} checks, {len(bad)} failed"); [print("FAIL", z) for z in bad]; sys.exit(1 if bad else 0)

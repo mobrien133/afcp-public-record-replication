@@ -1,0 +1,21 @@
+path,ended_by,n
+abandon,2013-09-30,30
+abandon,2013-11-30,153
+abandon,2014-01-31,345
+abandon,2014-06-30,615
+abandon,2026-06-14,138
+allowance,2013-09-30,2916
+allowance,2013-11-30,1899
+allowance,2014-01-31,808
+allowance,2014-06-30,45
+allowance_anomaly,2013-09-30,104
+allowance_anomaly,2013-11-30,93
+allowance_anomaly,2014-01-31,107
+allowance_anomaly,2014-06-30,145
+allowance_anomaly,2026-06-14,127
+pending,"none by June 14, 2026",313
+rce,2013-09-30,3661
+rce,2013-11-30,3423
+rce,2014-01-31,2246
+rce,2014-06-30,272
+rce,2026-06-14,51

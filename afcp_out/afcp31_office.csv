@@ -1,0 +1,26 @@
+what,path,n
+considered,abandon,1395
+considered,allowance,6697
+considered,allowance_anomaly,458
+considered,pending,167
+considered,rce,9215
+declined,abandon,907
+declined,allowance,255
+declined,allowance_anomaly,137
+declined,pending,64
+declined,rce,9767
+improper,abandon,113
+improper,allowance,92
+improper,allowance_anomaly,42
+improper,pending,19
+improper,rce,590
+no request,abandon,3580
+no request,allowance,15242
+no request,allowance_anomaly,2417
+no request,pending,1609
+no request,rce,17558
+"request, no decision",abandon,202
+"request, no decision",allowance,2544
+"request, no decision",allowance_anomaly,162
+"request, no decision",pending,129
+"request, no decision",rce,2072

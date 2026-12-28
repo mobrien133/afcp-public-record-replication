@@ -1,0 +1,384 @@
+year,what,path,n
+1995,no request,abandon,1
+1999,no request,abandon,1
+2000,no request,abandon,1
+2000,no request,allowance,1
+2000,no request,pending,1
+2001,no request,abandon,14
+2001,no request,allowance,103
+2001,no request,allowance_anomaly,10
+2001,no request,pending,9
+2001,no request,rce,43
+2002,no request,abandon,830
+2002,no request,allowance,4609
+2002,no request,allowance_anomaly,797
+2002,no request,pending,433
+2002,no request,rce,2639
+2003,no request,abandon,2519
+2003,no request,allowance,13422
+2003,no request,allowance_anomaly,2777
+2003,no request,pending,1554
+2003,no request,rce,9807
+2004,no request,abandon,3686
+2004,no request,allowance,16454
+2004,no request,allowance_anomaly,4220
+2004,no request,pending,2659
+2004,no request,rce,15164
+2005,no request,abandon,5474
+2005,no request,allowance,19382
+2005,no request,allowance_anomaly,5602
+2005,no request,pending,5037
+2005,no request,rce,25320
+2006,no request,abandon,7236
+2006,no request,allowance,22276
+2006,no request,allowance_anomaly,6767
+2006,no request,pending,6697
+2006,no request,rce,33653
+2007,no request,abandon,7923
+2007,no request,allowance,21667
+2007,no request,allowance_anomaly,6767
+2007,no request,pending,7294
+2007,no request,rce,37611
+2008,no request,abandon,10305
+2008,no request,allowance,19500
+2008,no request,allowance_anomaly,7810
+2008,no request,pending,8082
+2008,no request,rce,46414
+2009,no request,abandon,11799
+2009,no request,allowance,23953
+2009,no request,allowance_anomaly,8629
+2009,no request,pending,7777
+2009,no request,rce,49973
+2010,no request,abandon,10207
+2010,no request,allowance,28341
+2010,no request,allowance_anomaly,8526
+2010,no request,pending,7835
+2010,no request,rce,52181
+2010,"request, no decision",allowance_anomaly,1
+2010,"request, no decision",rce,1
+2011,no request,abandon,9008
+2011,no request,allowance,28663
+2011,no request,allowance_anomaly,7285
+2011,no request,pending,5557
+2011,no request,rce,46226
+2011,"request, no decision",rce,1
+2012,no request,abandon,9765
+2012,no request,allowance,34010
+2012,no request,allowance_anomaly,6385
+2012,no request,pending,5028
+2012,no request,rce,49740
+2012,"request, no decision",allowance_anomaly,1
+2012,"request, no decision",pending,1
+2012,"request, no decision",rce,1
+2013,no request,abandon,10182
+2013,no request,allowance,34441
+2013,no request,allowance_anomaly,5708
+2013,no request,pending,4837
+2013,no request,rce,47402
+2013,"request, no decision",abandon,1567
+2013,"request, no decision",allowance,6853
+2013,"request, no decision",allowance_anomaly,727
+2013,"request, no decision",pending,378
+2013,"request, no decision",rce,11889
+2014,considered,abandon,148
+2014,considered,allowance,497
+2014,considered,allowance_anomaly,69
+2014,considered,pending,17
+2014,considered,rce,718
+2014,declined,abandon,74
+2014,declined,allowance,17
+2014,declined,allowance_anomaly,10
+2014,declined,pending,4
+2014,declined,rce,592
+2014,improper,abandon,16
+2014,improper,allowance,4
+2014,improper,allowance_anomaly,5
+2014,improper,pending,3
+2014,improper,rce,65
+2014,no request,abandon,8578
+2014,no request,allowance,29865
+2014,no request,allowance_anomaly,5023
+2014,no request,pending,4061
+2014,no request,rce,37448
+2014,"request, no decision",abandon,3529
+2014,"request, no decision",allowance,13041
+2014,"request, no decision",allowance_anomaly,1110
+2014,"request, no decision",pending,728
+2014,"request, no decision",rce,23849
+2015,considered,abandon,2598
+2015,considered,allowance,11399
+2015,considered,allowance_anomaly,759
+2015,considered,pending,332
+2015,considered,rce,14671
+2015,declined,abandon,1460
+2015,declined,allowance,345
+2015,declined,allowance_anomaly,175
+2015,declined,pending,104
+2015,declined,rce,14394
+2015,improper,abandon,251
+2015,improper,allowance,160
+2015,improper,allowance_anomaly,93
+2015,improper,pending,53
+2015,improper,rce,1151
+2015,no request,abandon,8122
+2015,no request,allowance,28032
+2015,no request,allowance_anomaly,4640
+2015,no request,pending,3529
+2015,no request,rce,35947
+2015,"request, no decision",abandon,578
+2015,"request, no decision",allowance,5335
+2015,"request, no decision",allowance_anomaly,343
+2015,"request, no decision",pending,270
+2015,"request, no decision",rce,4818
+2016,considered,abandon,2806
+2016,considered,allowance,12714
+2016,considered,allowance_anomaly,917
+2016,considered,pending,343
+2016,considered,rce,17827
+2016,declined,abandon,1783
+2016,declined,allowance,435
+2016,declined,allowance_anomaly,273
+2016,declined,pending,136
+2016,declined,rce,18738
+2016,improper,abandon,224
+2016,improper,allowance,156
+2016,improper,allowance_anomaly,85
+2016,improper,pending,35
+2016,improper,rce,1170
+2016,no request,abandon,7251
+2016,no request,allowance,27860
+2016,no request,allowance_anomaly,4526
+2016,no request,pending,3184
+2016,no request,rce,34826
+2016,"request, no decision",abandon,386
+2016,"request, no decision",allowance,4871
+2016,"request, no decision",allowance_anomaly,302
+2016,"request, no decision",pending,236
+2016,"request, no decision",rce,4101
+2017,considered,abandon,2707
+2017,considered,allowance,13600
+2017,considered,allowance_anomaly,979
+2017,considered,pending,366
+2017,considered,rce,19090
+2017,declined,abandon,1848
+2017,declined,allowance,451
+2017,declined,allowance_anomaly,312
+2017,declined,pending,149
+2017,declined,rce,20497
+2017,improper,abandon,225
+2017,improper,allowance,134
+2017,improper,allowance_anomaly,73
+2017,improper,pending,46
+2017,improper,rce,1083
+2017,no request,abandon,6456
+2017,no request,allowance,26424
+2017,no request,allowance_anomaly,4301
+2017,no request,pending,2793
+2017,no request,rce,30938
+2017,"request, no decision",abandon,283
+2017,"request, no decision",allowance,4387
+2017,"request, no decision",allowance_anomaly,280
+2017,"request, no decision",pending,205
+2017,"request, no decision",rce,3578
+2018,considered,abandon,2742
+2018,considered,allowance,13769
+2018,considered,allowance_anomaly,1223
+2018,considered,pending,282
+2018,considered,rce,18460
+2018,declined,abandon,1933
+2018,declined,allowance,426
+2018,declined,allowance_anomaly,321
+2018,declined,pending,98
+2018,declined,rce,19810
+2018,improper,abandon,177
+2018,improper,allowance,114
+2018,improper,allowance_anomaly,87
+2018,improper,pending,25
+2018,improper,rce,978
+2018,no request,abandon,5639
+2018,no request,allowance,24286
+2018,no request,allowance_anomaly,4287
+2018,no request,pending,2302
+2018,no request,rce,26838
+2018,"request, no decision",abandon,282
+2018,"request, no decision",allowance,3937
+2018,"request, no decision",allowance_anomaly,368
+2018,"request, no decision",pending,190
+2018,"request, no decision",rce,3576
+2019,considered,abandon,2609
+2019,considered,allowance,15331
+2019,considered,allowance_anomaly,1021
+2019,considered,pending,258
+2019,considered,rce,19736
+2019,declined,abandon,2035
+2019,declined,allowance,434
+2019,declined,allowance_anomaly,297
+2019,declined,pending,90
+2019,declined,rce,21019
+2019,improper,abandon,184
+2019,improper,allowance,139
+2019,improper,allowance_anomaly,71
+2019,improper,pending,33
+2019,improper,rce,921
+2019,no request,abandon,5386
+2019,no request,allowance,26133
+2019,no request,allowance_anomaly,3753
+2019,no request,pending,2110
+2019,no request,rce,25335
+2019,"request, no decision",abandon,228
+2019,"request, no decision",allowance,4352
+2019,"request, no decision",allowance_anomaly,287
+2019,"request, no decision",pending,174
+2019,"request, no decision",rce,3097
+2020,considered,abandon,2505
+2020,considered,allowance,16016
+2020,considered,allowance_anomaly,784
+2020,considered,pending,219
+2020,considered,rce,17536
+2020,declined,abandon,2230
+2020,declined,allowance,516
+2020,declined,allowance_anomaly,312
+2020,declined,pending,102
+2020,declined,rce,20680
+2020,improper,abandon,167
+2020,improper,allowance,170
+2020,improper,allowance_anomaly,42
+2020,improper,pending,24
+2020,improper,rce,826
+2020,no request,abandon,4837
+2020,no request,allowance,24531
+2020,no request,allowance_anomaly,2852
+2020,no request,pending,1721
+2020,no request,rce,22415
+2020,"request, no decision",abandon,580
+2020,"request, no decision",allowance,4548
+2020,"request, no decision",allowance_anomaly,326
+2020,"request, no decision",pending,163
+2020,"request, no decision",rce,4895
+2021,considered,abandon,2194
+2021,considered,allowance,15010
+2021,considered,allowance_anomaly,682
+2021,considered,pending,202
+2021,considered,rce,17688
+2021,declined,abandon,1700
+2021,declined,allowance,460
+2021,declined,allowance_anomaly,257
+2021,declined,pending,85
+2021,declined,rce,19483
+2021,improper,abandon,132
+2021,improper,allowance,190
+2021,improper,allowance_anomaly,55
+2021,improper,pending,19
+2021,improper,rce,770
+2021,no request,abandon,3787
+2021,no request,allowance,21094
+2021,no request,allowance_anomaly,2299
+2021,no request,pending,1421
+2021,no request,rce,19104
+2021,"request, no decision",abandon,141
+2021,"request, no decision",allowance,3491
+2021,"request, no decision",allowance_anomaly,169
+2021,"request, no decision",pending,101
+2021,"request, no decision",rce,2192
+2022,considered,abandon,2114
+2022,considered,allowance,13643
+2022,considered,allowance_anomaly,683
+2022,considered,pending,166
+2022,considered,rce,16713
+2022,declined,abandon,1757
+2022,declined,allowance,431
+2022,declined,allowance_anomaly,202
+2022,declined,pending,63
+2022,declined,rce,19375
+2022,improper,abandon,116
+2022,improper,allowance,131
+2022,improper,allowance_anomaly,47
+2022,improper,pending,19
+2022,improper,rce,675
+2022,no request,abandon,3553
+2022,no request,allowance,19080
+2022,no request,allowance_anomaly,2053
+2022,no request,pending,1224
+2022,no request,rce,18364
+2022,"request, no decision",abandon,157
+2022,"request, no decision",allowance,3109
+2022,"request, no decision",allowance_anomaly,164
+2022,"request, no decision",pending,117
+2022,"request, no decision",rce,2018
+2023,considered,abandon,2021
+2023,considered,allowance,13176
+2023,considered,allowance_anomaly,592
+2023,considered,pending,177
+2023,considered,rce,17070
+2023,declined,abandon,1781
+2023,declined,allowance,420
+2023,declined,allowance_anomaly,194
+2023,declined,pending,76
+2023,declined,rce,19778
+2023,improper,abandon,138
+2023,improper,allowance,121
+2023,improper,allowance_anomaly,34
+2023,improper,pending,24
+2023,improper,rce,707
+2023,no request,abandon,3195
+2023,no request,allowance,19271
+2023,no request,allowance_anomaly,1907
+2023,no request,pending,1267
+2023,no request,rce,17820
+2023,"request, no decision",abandon,148
+2023,"request, no decision",allowance,3159
+2023,"request, no decision",allowance_anomaly,148
+2023,"request, no decision",pending,132
+2023,"request, no decision",rce,1994
+2024,considered,abandon,2167
+2024,considered,allowance,12516
+2024,considered,allowance_anomaly,579
+2024,considered,pending,187
+2024,considered,rce,16430
+2024,declined,abandon,2062
+2024,declined,allowance,341
+2024,declined,allowance_anomaly,187
+2024,declined,pending,74
+2024,declined,rce,19655
+2024,improper,abandon,119
+2024,improper,allowance,116
+2024,improper,allowance_anomaly,36
+2024,improper,pending,19
+2024,improper,rce,702
+2024,no request,abandon,3591
+2024,no request,allowance,18484
+2024,no request,allowance_anomaly,1933
+2024,no request,pending,1317
+2024,no request,rce,19517
+2024,"request, no decision",abandon,191
+2024,"request, no decision",allowance,2896
+2024,"request, no decision",allowance_anomaly,165
+2024,"request, no decision",pending,126
+2024,"request, no decision",rce,2066
+2025,considered,allowance,7
+2025,considered,allowance_anomaly,1
+2025,considered,rce,5
+2025,declined,abandon,4
+2025,declined,allowance,1
+2025,declined,rce,28
+2025,improper,abandon,3
+2025,improper,allowance,3
+2025,improper,pending,2
+2025,improper,rce,14
+2025,no request,abandon,7591
+2025,no request,allowance,30370
+2025,no request,allowance_anomaly,2794
+2025,no request,pending,3552
+2025,no request,rce,51173
+2025,"request, no decision",abandon,2
+2025,"request, no decision",allowance,5
+2025,"request, no decision",rce,4
+2026,considered,allowance,1
+2026,considered,rce,1
+2026,declined,rce,3
+2026,improper,rce,1
+2026,no request,abandon,484
+2026,no request,allowance,11885
+2026,no request,allowance_anomaly,606
+2026,no request,pending,11562
+2026,no request,rce,19701
