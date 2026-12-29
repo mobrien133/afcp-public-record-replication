@@ -1,0 +1,78 @@
+1. joint model: reduced form and first stage
+  joint cls365                         +7.61 (0.43)  95%  +6.77 to  +8.44   n   1069580
+     reduced form 7.035 (0.396), first stage 0.9248 (t 411.5)
+  joint alw365                         +8.19 (0.48)  95%  +7.25 to  +9.13   n   1069580
+     reduced form 7.576 (0.444), first stage 0.9248 (t 411.5)
+  joint aba365                         -0.58 (0.28)  95%  -1.14 to  -0.03   n   1069580
+     reduced form -0.541 (0.261), first stage 0.9248 (t 411.5)
+  joint cls730                         +2.00 (0.29)  95%  +1.42 to  +2.57   n    988052
+     reduced form 1.845 (0.272), first stage 0.9242 (t 386.0)
+  joint alw730                         +5.13 (0.45)  95%  +4.24 to  +6.01   n    988052
+     reduced form 4.736 (0.420), first stage 0.9242 (t 386.0)
+  joint aba730                         -3.13 (0.38)  95%  -3.88 to  -2.37   n    988052
+     reduced form -2.891 (0.356), first stage 0.9242 (t 386.0)
+2. balance: could the habit predict what was settled before the request?
+  balance earlier RCE                  -1.67 (0.39)  95%  -2.43 to  -0.91   n   1069580
+  balance small                        +0.35 (0.33)  95%  -0.30 to  +1.00   n   1069580
+  no control for earlier RCE           +7.30 (0.42)  95%  +6.46 to  +8.13   n   1069580
+  effects by earlier RCE and size      +7.75 (0.46)  95%  +6.85 to  +8.64   n   1069580
+  effects by earlier RCE and size, allowed   +8.16 (0.51)  95%  +7.16 to  +9.15   n   1069580
+3. same final rejections at one, two and three years
+  to 2022 cls365                       +7.93 (0.47)  95%  +7.01 to  +8.85   n    892250
+  to 2022 cls730                       +2.05 (0.31)  95%  +1.45 to  +2.66   n    892250
+  to 2022 cls1095                      +0.75 (0.21)  95%  +0.33 to  +1.16   n    892250
+  to 2022 alw365                       +8.35 (0.52)  95%  +7.33 to  +9.37   n    892250
+  to 2022 alw730                       +5.20 (0.48)  95%  +4.27 to  +6.14   n    892250
+  to 2022 alw1095                      +4.46 (0.46)  95%  +3.56 to  +5.36   n    892250
+  to 2022 aba365                       -0.42 (0.31)  95%  -1.03 to  +0.19   n    892250
+  to 2022 aba730                       -3.15 (0.40)  95%  -3.94 to  -2.36   n    892250
+  to 2022 aba1095                      -3.72 (0.43)  95%  -4.56 to  -2.87   n    892250
+  to 2021 cls365                       +8.30 (0.49)  95%  +7.33 to  +9.26   n    798100
+  to 2021 cls730                       +2.25 (0.33)  95%  +1.60 to  +2.89   n    798100
+  to 2021 cls1095                      +0.80 (0.23)  95%  +0.36 to  +1.25   n    798100
+  to 2021 alw365                       +8.66 (0.54)  95%  +7.59 to  +9.73   n    798100
+  to 2021 alw730                       +5.30 (0.50)  95%  +4.32 to  +6.29   n    798100
+  to 2021 alw1095                      +4.40 (0.48)  95%  +3.45 to  +5.35   n    798100
+  to 2021 aba365                       -0.36 (0.33)  95%  -1.01 to  +0.29   n    798100
+  to 2021 aba730                       -3.06 (0.43)  95%  -3.89 to  -2.22   n    798100
+  to 2021 aba1095                      -3.59 (0.46)  95%  -4.49 to  -2.70   n    798100
+4. other versions
+  examiner x year cls365               +6.97 (0.44)  95%  +6.11 to  +7.82   n   1069580
+  no improper cls365                   +7.57 (0.42)  95%  +6.74 to  +8.40   n   1057503
+  2018-24, alternate quarters cls365   +6.81 (0.60)  95%  +5.63 to  +8.00   n    465639
+  2018-24, habit of 2015-17 cls365     +6.77 (0.73)  95%  +5.34 to  +8.21   n    465639
+  unrecorded as declined cls365        +7.35 (0.44)  95%  +6.49 to  +8.22   n   1118981
+  unrecorded as considered cls365      +7.39 (0.45)  95%  +6.52 to  +8.27   n   1118981
+  examiner x year alw365               +7.62 (0.49)  95%  +6.66 to  +8.58   n   1069580
+  no improper alw365                   +8.10 (0.48)  95%  +7.17 to  +9.03   n   1057503
+  2018-24, alternate quarters alw365   +7.71 (0.69)  95%  +6.36 to  +9.05   n    465639
+  2018-24, habit of 2015-17 alw365     +7.82 (0.85)  95%  +6.15 to  +9.48   n    465639
+  unrecorded as declined alw365        +7.85 (0.49)  95%  +6.90 to  +8.81   n   1118981
+  unrecorded as considered alw365      +7.90 (0.50)  95%  +6.93 to  +8.87   n   1118981
+  examiner x year rces                -24.77 (0.95)  95% -26.63 to -22.92   n    988052
+  2018-23, habit of 2015-17 rces      -25.13 (1.62)  95% -28.29 to -21.96   n    415972
+5. decline between periods with the covariance of the two samples
+{'b': np.float64(-4.671949956241686), 'se': np.float64(1.0161507357614783), 'shared': 5965}
+6. examiner test: which caseload controls
+  planned term4                        +6.85 (10.59)  95% -13.90 to +27.60   n    258615
+  planned first4                       -3.16 (10.78)  95% -24.28 to +17.96   n    258615
+  planned rejections4                 -56.33 (18.53)  95% -92.65 to -20.02   n    258615
+  planned rce4                        -26.78 (6.10)  95% -38.74 to -14.82   n    258615
+  opening stock term4                  +4.54 (8.83)  95% -12.77 to +21.85   n    258615
+  opening stock first4                -10.92 (8.24)  95% -27.08 to  +5.24   n    258615
+  opening stock rejections4           -62.19 (14.56)  95% -90.72 to -33.65   n    258615
+  opening stock rce4                  -26.10 (4.89)  95% -35.69 to -16.51   n    258615
+  opening stock and year before term4   +8.33 (7.40)  95%  -6.16 to +22.83   n    258615
+  opening stock and year before first4   -7.82 (7.55)  95% -22.63 to  +6.98   n    258615
+  opening stock and year before rejections4  -58.91 (14.14)  95% -86.62 to -31.20   n    258615
+  opening stock and year before rce4  -24.91 (4.65)  95% -34.02 to -15.79   n    258615
+  same quarter term4                   +1.29 (7.87)  95% -14.13 to +16.71   n    258615
+  same quarter first4                  -3.18 (6.97)  95% -16.85 to +10.49   n    258615
+  same quarter rejections4            -16.37 (11.26)  95% -38.43 to  +5.69   n    258615
+  same quarter rce4                    -4.60 (3.83)  95% -12.10 to  +2.90   n    258615
+7. art units: other weights
+  equal                                +1.64 (5.08)  95%  -8.33 to +11.60   n       513
+  earlier applications in examination   +6.24 (4.96)  95%  -3.48 to +15.95   n    402794
+  earlier examiners                    +3.77 (6.25)  95%  -8.48 to +16.02   n     11644
+[np.float64(-1.4997084209166314), np.float64(5.645693339842044)]
+True

@@ -1,0 +1,63 @@
+AFCP 39: velocity after the first action, by art unit (exploratory). art units 573
+
+before = 2010-2012; art units in both periods: 513. Slope per 10 points of use
+  use        velocity 2015-24             +24.81 (3.89), 95% +17.19 to +32.44
+  use        velocity before              +23.18 (4.71), 95% +13.94 to +32.42
+  use        gain in velocity             +1.64 (5.08), 95% -8.33 to +11.60
+  use        resolved in a year 2015-24   +8.32 (1.57), 95% +5.25 to +11.39
+  use        resolved in a year before    +11.64 (2.11), 95% +7.50 to +15.78
+  use        gain in resolved in a year   -3.32 (2.18), 95% -7.58 to +0.95
+  considered velocity 2015-24             +15.78 (3.14), 95% +9.64 to +21.93
+  considered velocity before              +15.55 (3.92), 95% +7.88 to +23.23
+  considered gain in velocity             +0.23 (4.12), 95% -7.84 to +8.30
+  considered resolved in a year 2015-24   +5.61 (1.11), 95% +3.43 to +7.79
+  considered resolved in a year before    +6.20 (1.74), 95% +2.79 to +9.60
+  considered gain in resolved in a year   -0.59 (1.64), 95% -3.81 to +2.63
+  share      velocity 2015-24             +6.99 (0.99), 95% +5.04 to +8.93
+  share      velocity before              +4.52 (1.30), 95% +1.96 to +7.07
+  share      gain in velocity             +2.47 (1.36), 95% -0.20 to +5.14
+  share      resolved in a year 2015-24   +2.60 (0.37), 95% +1.88 to +3.31
+  share      resolved in a year before    +1.79 (0.59), 95% +0.63 to +2.95
+  share      gain in resolved in a year   +0.81 (0.56), 95% -0.28 to +1.90
+  thirds of use within each technology center
+                use  velocity_before  velocity  gain  year1_before  year1  gain1
+lowest third   23.3             69.2     108.7  39.5          51.6   67.5   15.9
+middle third   26.6             76.7     117.5  40.7          53.1   70.5   17.3
+highest third  30.3             84.5     127.7  43.2          58.6   73.7   15.1
+
+before = 2010-2011; art units in both periods: 499. Slope per 10 points of use
+  use        velocity 2015-24             +24.93 (3.96), 95% +17.17 to +32.68
+  use        velocity before              +21.55 (5.41), 95% +10.94 to +32.15
+  use        gain in velocity             +3.38 (6.00), 95% -8.39 to +15.15
+  use        resolved in a year 2015-24   +8.35 (1.60), 95% +5.21 to +11.50
+  use        resolved in a year before    +12.16 (2.28), 95% +7.68 to +16.63
+  use        gain in resolved in a year   -3.80 (2.40), 95% -8.50 to +0.89
+  considered velocity 2015-24             +15.91 (3.21), 95% +9.62 to +22.20
+  considered velocity before              +16.48 (4.35), 95% +7.95 to +25.00
+  considered gain in velocity             -0.57 (4.70), 95% -9.79 to +8.65
+  considered resolved in a year 2015-24   +5.74 (1.15), 95% +3.49 to +7.99
+  considered resolved in a year before    +7.91 (1.92), 95% +4.15 to +11.66
+  considered gain in resolved in a year   -2.16 (1.90), 95% -5.88 to +1.55
+  share      velocity 2015-24             +7.08 (1.01), 95% +5.11 to +9.06
+  share      velocity before              +4.37 (1.47), 95% +1.49 to +7.25
+  share      gain in velocity             +2.71 (1.58), 95% -0.38 to +5.80
+  share      resolved in a year 2015-24   +2.66 (0.37), 95% +1.93 to +3.39
+  share      resolved in a year before    +1.96 (0.69), 95% +0.61 to +3.30
+  share      gain in resolved in a year   +0.70 (0.68), 95% -0.63 to +2.03
+  thirds of use within each technology center
+                use  velocity_before  velocity  gain  year1_before  year1  gain1
+lowest third   23.3             64.7     107.9  43.3          47.2   67.3   20.1
+middle third   26.7             74.3     117.5  43.2          49.5   70.6   21.1
+highest third  30.2             80.8     126.4  45.6          55.5   73.2   17.7
+
+by technology center, 2015-24
+    examiners  in_exam  velocity  year1   use  considered  share  units  rank corr.
+au                                                                                 
+16       16.0    652.4      91.4   60.2  17.6        10.6   65.5     55        0.25
+17       15.6    676.6      98.8   63.4  25.5        13.2   55.4     73        0.01
+21       16.1    433.8     102.4   65.2  29.1        17.6   64.0     76        0.41
+24       15.3    496.8     114.1   70.6  30.5        18.6   66.5     76        0.29
+26       18.0    465.7     143.6   79.9  28.1        18.0   69.5     73        0.10
+28       22.6    703.0     158.8   81.9  29.6        17.0   64.7     75       -0.09
+36       22.2    704.2     114.2   67.7  26.4        14.2   59.1     79        0.56
+37       25.6    923.5     106.5   69.3  26.8        14.5   58.6     66        0.09

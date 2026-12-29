@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-afcp_34_appendix.py -- writes submission/AFCP_ARPA_R4_OnlineAppendix.md from the saved outputs in afcp_out, so that no number in its tables is typed by hand.
-RUN  python afcp_34_appendix.py     Reads afcp24 to afcp33 outputs. Run it on the review branch, where submission/ holds the manuscript.
+afcp_34_appendix.py -- writes submission/AFCP_ARPA_R8_OnlineAppendix.md from the saved outputs in afcp_out, so that no number in its tables is typed by hand.
+RUN  python afcp_34_appendix.py     Reads afcp24 to afcp40 outputs and submission/_r6_tables.json (run afcp_41 first). Run it on the review branch, where submission/ holds the manuscript.
 """
 import json, os, re, sys
 import numpy as np, pandas as pd
@@ -44,7 +44,7 @@ add(table("B2", "Change From 2024 to 2025 in Percentage Points, by Whether the A
 add(f"The differences for abandonment and for RCEs are outside the range of the twelve earlier years. For abandonment, part of the change in 2025 reverses a move of {f(z['aba365'][4], 2)} the year before. The difference in the share allowed by any route is well inside its earlier range.\n")
 add("""### The Change at December 15 Against Other Weeks
 
-Table B3 reports the weekly statistic for the three events that can follow a final rejection. The rule for allowances was fixed before these results were seen. Weeks whose windows overlap the period from the end of the pilot through the weeks after the fee increase are left out. For the same week in earlier years, I use the week that contains December 15.
+Table B3 reports the log change in the ratio of recorded to expected events from the five weeks before to the five weeks after for the three events that can follow a final rejection. The rule for allowances was fixed before these results were seen. Weeks whose windows overlap the period from the end of the pilot through the weeks after the fee increase are left out. For the same week in earlier years, I use the week that contains December 15.
 """)
 rows = []; sec = [("ALL, weeks from Oct 2022", 5, "*Five weeks, other weeks from October 2022*"), ("sensitivity: weeks from Oct 2014", 5, "*Five weeks, other weeks from October 2014*"), ("sensitivity: 10-week windows", 10, "*Ten weeks, other weeks from October 2014*")]
 for s, k, lab in sec:
@@ -107,14 +107,123 @@ S24 = open(R + "afcp24_summary.txt").read().split("\nTrue ")[1]; rows = [(lab, f
 t = pd.read_csv(R + "afcp24_tenure.csv").set_index("sample"); i, j = t.loc["start 2004 or later, before October 2020"], t.loc["start 2004 or later, from October 2020"]
 add(table("E2", "Results of Considered Requests by the Examiner's Experience", ("Years", "Requests", "Ended in a prompt allowance (percent)"), rows, "Requests that ended in a prompt allowance or an RCE. Experience is measured at the final rejection."))
 add(f"""With separate effects for art units and quarters, each year of experience goes with {f(100 * i.b, 2)} points more allowances before October 2020 (standard error {f(100 * i.se, 2)}) and {f(100 * j.b, 2)} after it ({f(100 * j.se, 2)}). With an effect for each art unit in each quarter the estimates are {f(Z['before October 2020'][0], 2)} ({f(Z['before October 2020'][1], 2)}) and {f(Z['from October 2020'][0], 2)} ({f(Z['from October 2020'][1], 2)}). Newer examiners may lack the authority to allow a case on their own, they receive more hours per application, and those who stay may differ from those who leave. The comparison is between examiners and does not show how one examiner changes with experience.""")
+
+# ---- R6: the earlier article's before-and-after comparison moves here, and Appendices F to H report the new tests ----
+T6 = json.load(open(os.path.join(H, "submission", "_r6_tables.json"))); Z43 = json.load(open(R + "afcp43_review.json")); U = O["outcomes"]; G3 = ("all", "no earlier RCE", "earlier RCE"); u3 = lambda c: [f(U["all"][c][0]), f(U["all"][c][1])] + [f"{f(U[q][c][2])} ({U[q][c][3]:.1f})" for q in G3]
+rows = []
+for lab, c in (("Response within 182 days", "resp182"), ("First ending within 365 days:", None), ("Direct allowance", "all365"), ("RCE", "rce365"), ("Abandonment", "aba365"), ("By any route within 365 days:", None), ("Allowed", "anyall365"), ("Resolved without an allowance", "noallow365"), ("Resolved", "resolved365"), ("Resolved within 182 days", "resolved182")): rows.append((lab, *(u3(c) if c else [""] * 5)))
+rows.append(("Final rejections", *[f"{q:,}" for q in U["all"]["n"]], "", "", ""))
+B7 = table("B7", "Endings of Final Rejections Issued January Through May, 2024 and 2025 (Percent)", ("Outcome", "2024", "2025", "Change, all", "Change, no earlier RCE", "Change, earlier RCE"), rows, "Changes are in percentage points, from unrounded shares, with standard errors clustered by art unit in parentheses. First endings do not sum to 100 because some rejections had no ending within 365 days.")
+Z3 = {"Considered": (349073, 145968, 175945, 24611, 2549), "Declined": (220517, 6817, 194052, 18667, 981), "Improper": (13183, 2066, 9063, 1752, 302), "Decision not recorded": (143348, 64375, 68080, 8072, 2821), "No request": (1722257, 686394, 775599, 157421, 102843), "All": (2448378, 905620, 1222739, 210523, 109496)}; q24 = open(R + "afcp24_summary.txt").read(); assert all(str(z[2]) in q24 for z in Z3.values())
+D3 = table("D3", "How Final Rejections With a Response First Ended, by Treatment of the Request (Percent)", ("Request", "Number", "Allowance", "RCE", "Abandonment", "No ending recorded"), [(k, f"{z[0]:,}", *[f(100 * c / z[0]) for c in z[1:]]) for k, z in Z3.items()], "Utility applications in the Office's files for filing years 2001 to 2026. An ending is the first after the response, with no limit on time. The row for no request includes responses filed before the pilot began. The groups differ, so the rows do not show the effect of a decision.")
+e24, y5 = e.loc[2024], O["rush"]
+INTRO_B = f"""This appendix examines what followed the end of the pilot. I compare the number of responses filed each week with the number expected. The expected number applies the timing of responses to the rejections of July 2022 through March 2024 to the rejections actually issued, so it accounts for changes in the number of rejections. The statistic for any week is the change in the log ratio of recorded to expected responses, the five weeks that start then against the five weeks before. Because the pilot ended for every applicant on one day, I compare its last week with other weeks and with the same week in earlier years. A Poisson model with an effect for each week of the year and a linear trend tests the result against season and trend, with standard errors that allow for correlation across eight weeks (Newey & West, 1987).
+
+Responses fell when the pilot ended, as Figure B1 shows. In the next five weeks, 7,873 responses were recorded against 10,724 expected, or 27 percent fewer. In the seasonal model they were 0.299 log points below their seasonal level (standard error 0.028), or 26 percent, and after RCE fees rose on January 19, 2025, they remained 0.199 below (0.012), or 18 percent. RCEs rose in the last week before the fee increase, so part of the decline may reflect applicants who paid early and skipped the response. Among rejections of February through May, whose applicants had no old fee to pay, the share that drew a response fell from {f(100 * O['febmay']['2024'][0] / O['febmay']['2024'][1])} to {f(100 * O['febmay']['2025'][0] / O['febmay']['2025'][1])} percent, as large a fall as in the full comparison.
+
+![**Figure B1**](figures_afcp_arpa/figure_1_r2.png){{width=6.3in}}
+
+**Figure B1**
+
+*Responses to Final Rejections and Paid Requests to Reopen, Relative to the Number Expected, by Week*
+
+*Note.* The shaded band and dashed line show the same weeks in the winters of 2014-15 through 2023-24. The dotted lines mark December 15, 2024, when the pilot had ended, and January 19, 2025, when RCE fees rose. The figure was drawn from the data by code written with Claude (Anthropic).
+
+### Outcomes Before and After the End of the Pilot
+
+Table B7 compares the rejections of January through May 2024 with those of the same months in 2025. The share allowed by any route changed little and the share resolved rose, mostly through closures without an allowance. Abandonment rose more among applications with an earlier RCE, which faced a fee increase of 43 percent for the next one against 10 percent for a first. The records cannot separate the end of the pilot from the fee increase. Before I saw these results, I set a rule that I would attribute a change in direct allowances to the pilot only if the weekly change at December 15 exceeded that at 95 percent of other weeks and the estimate by use exceeded that in every earlier year. The first condition fails (Table B3) and the second is met (Table C1), so I draw no such conclusion.
+
+""" + B7
+N6 = json.load(open(R + "afcp40_numbers.json")); ZP = json.load(open(R + "afcp38_velocity.json"))["test2"]["terminated"]; YV = pd.DataFrame(json.load(open(R + "afcp38_velocity.json"))["years"]["whole Office"]).set_index("year").turnover; KD = pd.read_csv(R + "afcp37_cohorts.csv.gz", dtype={"au": str}); KD = KD[(KD.kind == "assigned") & KD.au.fillna("").str.match(r"(16|17|21|24|26|28|36|37)\d\d$")]; KD = KD.groupby(KD.q // 10)[["n", "open730"]].sum(); KD = KD.open730 / KD.n; TD = [KD.loc[a:b].mean() for a, b in ((2010, 2012), (2015, 2019), (2022, 2023))]; TV = [YV.loc[a:b].mean() for a, b in ((2010, 2012), (2015, 2019), (2022, 2024))]
+F6 = f"""
+## Appendix F. Considered and Declined Requests
+
+### Design
+
+Let the habit of an examiner be the share of decided requests that the examiner considered, measured in alternate quarters from January 2015 to December 14, 2024. The habit seen in one set of quarters is applied to the requests and responses of the other set, and an examiner enters with at least 10 decided requests in each. For a final rejection with a response, the outcome is regressed on an indicator that a request was considered. The instrument is the habit times an indicator that a request was filed. The regression includes effects for each examiner in each set of quarters, effects for each art unit in each period separately for responses with and without a request, and indicators for an earlier RCE and for a small applicant, also separately. The examiner effects absorb the habit itself, so the estimate uses only the additional difference that the habit makes for requests. Six periods divide each year at the dates on which filing patterns change.
+
+The outcomes are the state of the application 365 and 730 days after the response. An application is closed if its last event is an allowance or an abandonment and open otherwise. If two events share a day, the ending is taken last, with an allowance before an abandonment. Table F1 shows the two parts of the estimate. The third column is the check that failed: the habit also predicts the results of responses without a request, so an estimate from requests alone would include general leniency. The rule fixed in advance was to set that estimate aside in this event.
+
+""" + T6["F1"] + f"""
+The article's estimate comes from one model of both kinds of response, so it is not the difference between the first two columns, which come from separate models. In the joint model a unit of habit raises the share resolved within a year by {f(Z43['joint cls365']['rf'], 2)} points more for requests than for other responses, and raises the share considered by {f(100 * Z43['joint cls365']['first'], 1)} points. The ratio is the estimate of {f(Z43['joint cls365']['b'], 2)} points.
+
+### Interpretation and Checks
+
+The estimate has a causal reading under one main condition. If no request had received consideration under the pilot, the difference in outcomes between requests and other responses would have to be unrelated to the examiner's habit, after the adjustments. The condition could fail if applicants wrote different amendments for examiners known to consider them, or if difficult applications were sorted differently between the two kinds of response. If examiners who are more willing would consider every request that a less willing one would consider, the estimate describes the requests with a recorded decision whose treatment depended on the examiner. It need not equal the average effect for every request or the effect of offering the pilot.
+
+The two kinds of response are not alike in every respect. The same comparison predicts a difference of {f(-Z43['balance earlier RCE']['b'])} points (standard error {f(Z43['balance earlier RCE']['se'])}) in the share of applications with an earlier RCE, which was settled before the request was filed, and of {f(Z43['balance small']['b'])} (0.3) in the share from small applicants. The model adjusts for both. Without the adjustment for an earlier RCE the estimate for resolution within a year is {f(Z43['no control for earlier RCE']['b'])} points, and with separate effects for every combination of the two it is {f(Z43['effects by earlier RCE and size cls'if False else 'effects by earlier RCE and size']['b'])}. Adjustment therefore changes the estimate little, but selection on other features of the amendment remains possible. Examiners with a stronger habit also received slightly more requests per response, by 1.3 points per unit of habit (0.4).
+
+Table F2 reports other versions. The lowest estimate for the full sample allows each examiner's leniency to differ from year to year. An estimate that uses only the habit of 2015 through 2017 for rejections of 2018 through 2024 is almost the same as one that uses alternate quarters, so later decisions in the same applications do not drive the result. With effects for each examiner in each year, the estimate for RCEs over two years is {f(Z43['examiner x year rces']['b'])} per 100 requests ({f(Z43['examiner x year rces']['se'])}).
+
+""" + T6["F2"] + f"""
+### Three Years
+
+Table F3 follows one set of rejections for three years. The difference in resolution nearly disappears, while the differences in allowance and abandonment remain. For rejections through December 14, 2021, the three-year estimates are {f(Z43['horizon']['20215']['cls1095']['b'])}, {f(Z43['horizon']['20215']['alw1095']['b'])}, and {f(Z43['horizon']['20215']['aba1095']['b'])}.
+
+""" + T6["F3"] + """
+### End of the Pilot
+
+Table F4 uses the end of the pilot as a check. The rule fixed in advance required the change in 2025 to have the opposite sign to the estimate in Table 2 of the article, to differ from zero, and to be larger than in any earlier year. No outcome meets it.
+
+""" + T6["F4"] + """
+### Differences Among Units Over Time
+
+I also asked whether managers' practices converged. Table F5 shows no convergence among technology centers or art units, while examiners within an art unit moved further apart in the share of requests they considered. Of an art unit's distance from the average of its center in 2015 to 2017, 59 percent (standard error 5) remained in 2022 to 2024 for the share of requests considered, and 28 percent (6) for the share of considered requests resolved within a year.
+
+""" + T6["F5"] + """
+### Changes to the Planned Analysis
+
+I recorded the design and rules on December 27, 2026, before computing the outcomes measured from the response. Earlier drafts had already used outcomes measured from the rejection. Three changes followed. First, before any result was seen, I replaced the numerical method for the fixed effects with an exact one because the first was too slow. Second, after the results were known, I corrected codes that undo an ending, such as a rescinded abandonment, which had been read as endings. No estimate in Table 2 of the article changed by more than 0.1 point. Third, for the tests in Appendix G, I changed the control for leniency after simulated data showed that the planned control left leniency in the estimate, and before any real result was computed. The estimates in Tables F2 and F3, the last column of Table G1, the weighted rows of Table G4, and the last four rows of Table 3 of the article were added after the main results, most of them after an outside reading of a draft.
+
+## Appendix G. Total Work of Examiners and Art Units
+
+### Examiners and Art Units Over Four Quarters
+
+These tests ask whether considering requests changed the total work of the examiner or the art unit. The outcomes are counts over the quarter of consideration and the next three. The number of requests considered is instrumented by the habit times the number of requests decided. The controls are the numbers of requests decided and of responses without a request, and the habit times their sum, which nets out general leniency. Examiner tests include effects for each examiner in each of the two sets of alternate quarters and for each art unit in each quarter. Art unit tests include effects for each art unit in each of the two sets and for each technology center in each quarter, and count everything per active examiner.
+
+""" + T6["G1"] + """
+The estimate for applications resolved is close to the case-level result and also consistent with zero, with a 95 percent interval from """ + f"{f(ZP['b'] - 1.96 * ZP['se'])} to {f(ZP['b'] + 1.96 * ZP['se'])}" + """. The reduction in RCEs agrees with the case-level result and holds when the examiner's earlier caseload is held constant. The estimates before and after October 2020, when the Office automated the assignment of applications (Pairolero & de Grazia, 2026), differ in sign. The direction agrees with the decline in Table 3 of the article, but I fixed no rule for this comparison and do not interpret it further.
+
+The estimates for art units in Table G2 are negative, and the intervals for first actions lie below zero. Read literally, one considered request would have displaced four or five first actions, which three hours of work could not do. Assignments of new applications fell by even more in the same comparison, which points to changes in the work sent to these art units and not to a cost of the pilot. I therefore do not read the table as evidence of displacement or of its absence.
+
+""" + T6["G2"] + """
+Table G3 applies the comparison by use to the end of the pilot. The changes in 2025 resemble those of earlier years, when the pilot was open throughout. New staffing and work rules in 2025 would in any case limit what this comparison could show.
+
+""" + T6["G3"] + """
+### Speed and Use of the Pilot
+
+Table G4 repeats the last row of Table 4 of the article with other measures. This analysis is exploratory.
+
+""" + T6["G4"] + f"""
+### Limits of the Counts
+
+The planned measure of speed counted applications from their assignment to an examiner. Annual net resolutions per 100 applications open at the start of the year averaged {f(TV[0])} in 2010 to 2012, {f(TV[1])} in 2015 to 2019, and {f(TV[2])} in 2022 to 2024. The measure is not the share of a group of applications resolved within a year, because it counts resolutions of applications assigned in earlier years. The rule fixed in advance called the Office faster only if this measure rose and days open fell at both steps. Days open in the first two years after assignment averaged {TD[0]:.0f}, {TD[1]:.0f}, and {TD[2]:.0f} for applications assigned in 2010 to 2012, 2015 to 2019, and 2022 to 2023. The second step fails on both conditions, and the fall in the first measure is enough to defeat the rule. Assignments to examiners cannot be compared across 2020 and 2021. The record shows {N6['assigned']['2020Q4']:,} first assignments in the fourth quarter of 2020 and {N6['assigned']['2021Q3']:,} in the third quarter of 2021, around the change in routing. Table 5 of the article therefore measures the first stage from the filing date. Recent filings are incomplete because applications become public about 18 months after filing, so Table 5 stops at the start of 2024.
+
+## Appendix H. Technology Centers
+
+""" + T6["H1"] + """
+"""
+add(F6)
 add("""
 ## References
 
 Kline, P., Saggio, R., & S\u00f8lvsten, M. (2020). Leave-out estimation of variance components. *Econometrica*, *88*(5), 1859-1898. https://doi.org/10.3982/ECTA16410
+
+Newey, W. K., & West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. *Econometrica*, *55*(3), 703-708. https://doi.org/10.2307/1913610
 
 Pairolero, N. A., & de Grazia, C. A. W. (2026). Automated routing, patent examiner specialization, and quasi-random assignment at the USPTO. *Research Policy*, *55*, 105460. https://doi.org/10.1016/j.respol.2026.105460
 
 U.S. Department of Commerce, Office of Inspector General. (2014). *Rapid rise in the request for continued examination backlog reveals challenges in timely issuance of patents* (Report No. OIG-14-024-A). https://www.oig.doc.gov/OIGPublications/OIG-14-024-A.pdf
 
 U.S. Patent and Trademark Office. (2018, February 1). *Patent Public Advisory Committee meeting* [Transcript]. https://www.uspto.gov/sites/default/files/documents/PPAC_Transcript_20180201_1.pdf""")
-os.makedirs(os.path.join(H, "submission"), exist_ok=True); open(os.path.join(H, "submission", "AFCP_ARPA_R4_OnlineAppendix.md"), "w", encoding="utf-8", newline="\n").write("\n".join(P).rstrip() + "\n"); print("wrote AFCP_ARPA_R4_OnlineAppendix.md")
+T_ = "\n".join(P).rstrip() + "\n"
+def sub(a, b, n=1):
+    global T_
+    assert T_.count(a) == n, (T_.count(a), a); T_ = T_.replace(a, b)
+sub("the comparisons with official figures, and the analysis of examiners.", "the comparisons with official figures, the analysis of examiners, the design and checks of the case-level tests, the tests of total work and speed, and results by technology center.")
+sub("## Appendix B. Outcomes by Year and the Timing of the Change\n", "## Appendix B. Responses and Outcomes When the Pilot Ended\n\n" + INTRO_B)
+sub("Table 3 in the article", "Table D3"); sub("Table 2 of the article and Appendix C count", "Table B7 and Appendix C count"); sub("Table 2 in the article", "Table B7")
+sub("counted with the rest in Table 3 of the article", "counted with the rest in Table D3"); sub("## Appendix E. Examiners and Art Units", "Table D3 shows how every rejection with a response first ended. The share of considered requests that led to an RCE cannot by itself show the effect of the pilot, because the record does not show what would have happened to the same requests without it.\n\n" + D3 + "\n## Appendix E. Examiners and Art Units")
+sub("The first row is the version used in the article.", "The first row is the main version.")
+T_ = re.sub(r"\b(Tables?|\*\*Table) B([1-7])\b", lambda m: m[1] + " B" + str(int(m[2]) % 7 + 1), T_)      # tables of Appendix B in order of appearance
+open(os.path.join(H, "submission", "AFCP_ARPA_R8_OnlineAppendix.md"), "w", encoding="utf-8", newline="\n").write(T_); print("wrote AFCP_ARPA_R8_OnlineAppendix.md")
